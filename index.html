@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* CSS pasted here */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            list-style: none;
+        }
+
+        :root {
+            --color-primary: #191d2b;
+            --color-secondary: #27AE60;
+            --color-white: #FFFFFF;
+            --color-black: #000;
+            --color-grey0: #f8f8f8;
+            --color-grey-1: #dbe1e8;
+            --color-grey-2: #6c7983;
+            --color-grey-3: #6c7983;
+            --color-grey-4: #454e56;
+            --color-grey-5: #2a2e35;
+            --color-grey-6: #12181b;
+            --br-sm-2: 14px;
+            --box-shadow-1: 0 3px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .light-mode {
+            --color-primary: #FEFBF6;
+            --color-secondary: #A6D1E6;
+            --color-white: #454e56;
+            --color-black: #000;
+            --color-grey0: #f8f8f8;
+            --color-grey-1: #6c7983;
+            --color-grey-2: #6c7983;
+            --color-grey-3: #6c7983;
+            --color-grey-4: #454e56;
+            --color-grey-5: #f8f8f8;
+            --color-grey-6: #12181b;
+        }
+
+        body {
+            background-color: var(--color-primary);
+            font-family: "Poppins", sans-serif;
+            font-size: 1.1rem;
+            color: var(--color-white);
+            transition: all 0.4s ease-in-out;
+        }
+
+        a {
+            display: inline-block;
+            text-decoration: none;
+            color: inherit;
+            font-family: inherit;
+        }
+
+        header {
+            min-height: 100vh;
+            font-family: "Poppins", sans-serif;
+            color: var(--color-white);
+            overflow: hidden;
+        }
+
+        section {
+            min-height: 100vh;
+            width: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+            padding: 3rem 18rem;
+        }
+
+        .section {
+            transform: translateY(-100%) scale(0);
+            transition: all 0.4s ease-in-out;
+            background-color: var(--color-primary);
+        }
+
+        .sec1 {
+            display: none;
+            transform: translateY(0) scale(1);
+        }
+
+        .sec2 {
+            display: none;
+            transform: translateY(0) scale(1);
+        }
+
+        .sec3 {
+            display: none;
+            transform: translateY(0) scale(1);
+        }
+
+        .sec4 {
+            display: none;
+            transform: translateY(0) scale(1);
+        }
+
+        .sec5 {
+            display: none;
+            transform: translateY(0) scale(1);
+        }
+
+        .active {
+            display: block;
+            -webkit-animation: scaleAnim 1s ease-in-out;
+            animation: scaleAnim 1s ease-in-out;
+        }
+        @-webkit-keyframes scaleAnim {
+            0% {
+                transform: translateY(-100%) scaleY(0);
+            }
+            100% {
+                transform: translateY(0) scaleY(1);
+            }
+        }
+        @keyframes scaleAnim {
+            0% {
+                transform: translateY(-100%) scaleY(0);
+            }
+            100% {
+                transform: translateY(0) scaleY(1);
+            }
+        }
+
+        .controlls {
+            position: fixed;
+            z-index: 10;
+            top: 50%;
+            right: 3%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: translateY(-50%);
+        }
+        .controlls .active-btn {
+            background-color: var(--color-secondary) !important;
+            transition: all 0.4s ease-in-out;
+        }
+        .controlls .active-btn i {
+            color: var(--color-white) !important;
+        }
+        .controlls .control {
+            padding: 1rem;
+            cursor: pointer;
+            background-color: var(--color-grey-4);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0.7rem 0;
+            box-shadow: var(--box-shadow-1);
+        }
+        .controlls .control i {
+            font-size: 1.2rem;
+            color: var(--color-grey-2);
+            pointer-events: none;
+        }
+
+        .theme-btn {
+            top: 5%;
+            right: 3%;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: var(--color-grey-4);
+            cursor: pointer;
+            position: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.1s ease-in-out;
+        }
+        .theme-btn:active {
+            transform: translateY(-3px);
+        }
+        .theme-btn i {
+            font-size: 1.4rem;
+            color: var(--color-grey-2);
+            pointer-events: none;
+        }
+
+        /*Header-content*/
+        .header-content {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            min-height: 100vh;
+        }
+        .header-content .left-header {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .header-content .left-header .h-shape {
+            transition: all 0.4s ease-in-out;
+            width: 65%;
+            height: 100%;
+            background-color: var(--color-secondary);
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: -1;
+            -webkit-clip-path: polygon(0 0, 46% 0, 79% 100%, 0% 100%);
+            clip-path: polygon(0 0, 46% 0, 79% 100%, 0% 100%);
+        }
+        .header-content .left-header .image {
+            border-radius: var(--br-sm-2);
+            height: 90%;
+            width: 68%;
+            margin-left: 4rem;
+            background-color: var(--color-black);
+            transition: all 0.4s ease-in-out;
+        }
+        .header-content .left-header .image img {
+            width: 100%;
+            height: 100%;
+            -o-object-fit: cover;
+            object-fit: cover;
+            transition: all 0.4s ease-in-out;
+            filter: grayscale(100%);
+        }
+        .header-content .left-header .image img:hover {
+            filter: grayscale(0);
+        }
+        .header-content .right-header {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 18rem;
+        }
+        .header-content .right-header .name {
+            font-size: 3rem;
+        }
+        .header-content .right-header .name span {
+            color: var(--color-secondary);
+        }
+        .header-content .right-header p {
+            margin: 1.5rem 0;
+            line-height: 2rem;
+        }
+
+        /*About*/
+        .about-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            padding-top: 3.5rem;
+            padding-bottom: 5rem;
+        }
+        .about-container .right-about {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-gap: 2rem;
+        }
+        .about-container .right-about .about-item {
+            border: 1px solid var(--color-grey-5);
+            border-radius: 5px;
+            transition: all 0.4s ease-in-out;
+            box-shadow: 1px 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        .about-container .right-about .about-item:hover {
+            cursor: default;
+            transform: translateY(-5px);
+            border: 1px solid var(--color-secondary);
+            box-shadow: 1px 4px 15px rgba(0, 0, 0, 0.32);
+        }
+        .about-container .right-about .about-item .abt-text {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .about-container .right-about .about-item .abt-text .large-text {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+        }
+        .about-container .right-about .about-item .abt-text .small-text {
+            padding-left: 3rem;
+            position: relative;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            color: var(--color-grey-1);
+            letter-spacing: 2px;
+        }
+        .about-container .right-about .about-item .abt-text .small-text::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 15px;
+            width: 2rem;
+            height: 2px;
+            background-color: var(--color-grey-5);
+        }
+        .about-container .left-about {
+            padding-right: 5rem;
+        }
+        .about-container .left-about p {
+            line-height: 2rem;
+            padding: 1rem;
+            color: var(--color-grey-1);
+        }
+        .about-container .left-about h4 {
+            font-size: 2rem;
+            text-transform: uppercase;
+        }
+
+        /* Skills Section Styles */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 2rem;
+            padding-top: 3.5rem;
+            padding-bottom: 5rem;
+        }
+
+        .skill-card {
+            background-color: var(--color-grey-5);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease-in-out;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid transparent;
+        }
+        .light-mode .skill-card {
+            background-color: var(--color-grey-1);
+            color: var(--color-black);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .skill-card:hover {
+            border: 1px solid var(--color-secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-card .icon {
+            font-size: 3rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+        .skill-card h5 {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--color-white);
+        }
+        .light-mode .skill-card h5 {
+            color: var(--color-black);
+        }
+
+        .skill-card p {
+            font-size: 1rem;
+            line-height: 1.5rem;
+            color: var(--color-grey-2);
+        }
+        .light-mode .skill-card p {
+            color: var(--color-grey-3);
+        }
+
+        .skill-badges {
+            margin-top: 1rem;
+        }
+        .skill-badges .badge {
+            margin: 0.25rem;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            background-color: rgba(39, 174, 96, 0.2);
+            color: var(--color-secondary);
+        }
+
+        /*timeline*/
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-gap: 2rem;
+            padding-bottom: 3rem;
+        }
+        .timeline .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+            border-left: 1px solid var(--color-grey-5);
+        }
+        .timeline .timeline-item .tl-icon {
+            position: absolute;
+            left: -27px;
+            top: 0;
+            background-color: var(--color-secondary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .timeline .timeline-item .tl-icon i {
+            font-size: 1.3rem;
+        }
+        .timeline .timeline-item .tl-duration {
+            padding: 0.2rem 0.6rem;
+            background-color: var(--color-grey-5);
+            border-radius: 15px;
+            display: inline-block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+        .timeline .timeline-item h5 {
+            padding: 1rem 0;
+            text-transform: uppercase;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .timeline .timeline-item h5 span {
+            color: var(--color-grey-2);
+            font-weight: 500;
+            font-size: 1.2rem;
+        }
+        .timeline .timeline-item h5 p {
+            color: var(--color-grey-2);
+        }
+
+        .stat-title {
+            text-transform: uppercase;
+            font-size: 1.4rem;
+            text-align: center;
+            padding: 3.5rem 0;
+            position: relative;
+        }
+        .stat-title::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 40%;
+            height: 1px;
+            background-color: var(--color-grey-5);
+            transform: translateX(-50%);
+        }
+
+        /* Project Section Styles */
+        .portfolios {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 2rem;
+            margin-top: 3rem;
+        }
+        .portfolio-item {
+            position: relative;
+            border-radius: 15px;
+            background-color: var(--color-grey-5); /* Card background for dark mode */
+            transition: all 0.4s ease-in-out;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Ensures content stays within rounded corners */
+        }
+        .light-mode .portfolio-item {
+            background-color: var(--color-grey0); /* Card background for light mode */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-secondary); /* Highlight on hover */
+        }
+
+        .portfolio-item .image {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%; /* Makes the container square */
+            overflow: hidden;
+            border-bottom: 3px solid var(--color-secondary); /* Green border */
+        }
+
+        .portfolio-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures image covers the square area */
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            transition: all 0.4s ease-in-out;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1); /* Subtle zoom effect on hover */
+        }
+
+        .portfolio-item .content {
+            padding: 1.5rem;
+            flex-grow: 1; /* Allows content to take available space */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-item h5 {
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+        .light-mode .portfolio-item h5 {
+            color: var(--color-secondary); /* Retain green color in light mode */
+        }
+
+        .portfolio-item p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--color-grey-2);
+            flex-grow: 1; /* Allow description to take space */
+        }
+        .light-mode .portfolio-item p {
+            color: var(--color-grey-3);
+        }
+
+        .portfolio-item .skill-badges {
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-item .btn-con {
+            margin-top: auto; /* Pushes the button to the bottom */
+            display: flex;
+            justify-content: center; /* Center the button */
+        }
+
+        /* Custom GitHub Button */
+        .github-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            background-color: var(--color-secondary);
+            color: var(--color-white);
+            font-weight: 500;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease-in-out;
+            box-shadow: var(--box-shadow-1);
+            border: none;
+        }
+
+        .github-btn:hover {
+            background-color: #1a8b4e; /* Slightly darker green on hover */
+            transform: translateY(-3px);
+            color: var(--color-white);
+        }
+
+        .github-btn i {
+            margin-right: 0.5rem;
+            font-size: 1.1rem;
+            color: var(--color-white);
+        }
+        
+        /* Contact Section */
+        .contact-content-con {
+            display: flex;
+            padding-top: 3.5rem;
+        }
+
+        .contact-content-con .left-contact {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .contact-content-con .left-contact .contact-text {
+            text-align: center;
+        }
+        .contact-content-con .left-contact .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: center;
+            text-align: center;
+        }
+        .contact-content-con .left-contact .contact-info .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .contact-content-con .left-contact .contact-info .contact-item p {
+            margin: 0.3rem 0 !important;
+            padding: 0 !important;
+        }
+        .contact-content-con .left-contact .contact-info .contact-item .icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-content-con .left-contact .contact-info .contact-item .icon i {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .contact-content-con .left-contact .contact-icons {
+            padding-top: 2rem;
+        }
+        .contact-content-con .left-contact .contact-icons .contact-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-content-con .left-contact .contact-icons .contact-icon a {
+            display: flex;
+            align-items: center;
+            color: var(--color-white);
+            background-color: var(--color-grey-5);
+            cursor: pointer;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin: 0 0.4rem;
+            transition: all 0.4s ease-in-out;
+        }
+        .contact-content-con .left-contact .contact-icons .contact-icon a:hover {
+            background-color: var(--color-secondary);
+        }
+        .contact-content-con .left-contact .contact-icons .contact-icon a:hover i {
+            color: var(--color-primary);
+        }
+        .contact-content-con .left-contact .contact-icons .contact-icon a i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        .contact-content-con .right-contact {
+            flex: 3;
+            margin-left: 3rem;
+        }
+        .contact-content-con .right-contact .input-control {
+            margin: 1.5rem;
+        }
+        .contact-content-con .right-contact .input-control input, .contact-content-con .right-contact .input-control textarea {
+            border-radius: 30px;
+            font-weight: inherit;
+            font-size: inherit;
+            font-family: inherit;
+            padding: 0.8rem 1.1rem;
+            outline: none;
+            border: none;
+            background-color: var(--color-grey-5);
+            width: 100%;
+            color: var(--color-white);
+            resize: none;
+        }
+        .contact-content-con .right-contact .i-c-2 {
+            display: flex;
+        }
+        .contact-content-con .right-contact .i-c-2 :last-child {
+            margin-left: 1.5rem;
+        }
+        .contact-content-con .right-contact .submit-btn {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        /*Independent Component*/
+        .btn-con {
+            display: flex;
+            align-self: flex-start;
+        }
+
+        .main-btn {
+            border-radius: 30px;
+            color: inherit;
+            font-weight: 600;
+            position: relative;
+            border: 1px solid var(--color-secondary);
+            display: flex;
+            align-self: flex-start;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .main-btn .btn-text {
+            padding: 0 2rem;
+        }
+        .main-btn .btn-icon {
+            background-color: var(--color-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            padding: 1rem;
+        }
+        .main-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            transform: translateX(100%);
+            transition: all 0.4s ease-out;
+            z-index: -1;
+        }
+        .main-btn:hover {
+            transition: all 0.4s ease-out;
+        }
+        .main-btn:hover::before {
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-secondary);
+            transform: translateX(0);
+            transition: all 0.4s ease-out;
+        }
+
+        .main-title {
+            text-align: center;
+        }
+        .main-title h2 {
+            position: relative;
+            text-transform: uppercase;
+            font-size: 4rem;
+            font-weight: 700;
+        }
+        .main-title h2 span {
+            color: var(--color-secondary);
+        }
+        .main-title h2 .bg-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            color: var(--color-grey-5);
+            transition: all 0.4s ease-in-out;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            font-weight: 800;
+            font-size: 6.3rem;
+        }
+
+        @media screen and (max-width: 600px) {
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            .about-container .right-about {
+                grid-template-columns: 1fr;
+                padding-top: 2.5rem;
+            }
+            .about-container .left-about {
+                padding-right: 0;
+            }
+            .about-container .left-about p {
+                padding-left: 0;
+            }
+            .timeline {
+                grid-template-columns: 1fr;
+                padding-bottom: 6rem;
+            }
+            .portfolios {
+                grid-template-columns: 1fr;
+                padding-bottom: 6rem;
+            }
+            .skills-container {
+                grid-template-columns: 1fr;
+                padding-top: 2rem;
+            }
+            .section {
+                padding: 2rem 2.5rem;
+            }
+            .main-title h2 {
+                font-size: 2rem;
+            }
+            .main-title h2 span {
+                font-size: 2.5rem;
+            }
+            .main-title h2 .bg-text {
+                font-size: 3.5rem;
+            }
+        }
+        @media screen and (max-width: 1432px) {
+            header {
+                padding: 0 !important;
+            }
+            .section {
+                padding: 7rem 11rem;
+            }
+            .contact-content-con {
+                flex-direction: column;
+            }
+            .contact-content-con .right-contact {
+                margin-left: 0;
+                margin-top: 2.5rem;
+            }
+            .contact-content-con .right-contact .i-c-2 {
+                flex-direction: column;
+            }
+            .contact-content-con .right-contact .i-c-2 :last-child {
+                margin-left: 0;
+                margin-top: 1.5rem;
+            }
+        }
+        @media screen and (max-width: 1070px) {
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            .about-container .right-about {
+                padding-top: 2.5rem;
+            }
+            .portfolios {
+                grid-template-columns: 1fr 1fr;
+            }
+            .skills-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .main-title h2 {
+                font-size: 4rem;
+            }
+            .main-title h2 span {
+                font-size: 4rem;
+            }
+            .main-title h2 .bg-text {
+                font-size: 4.5rem;
+            }
+        }
+        @media screen and (max-width: 970px) {
+            .section {
+                padding: 7rem 6rem;
+            }
+            header {
+                padding: 0;
+            }
+            header .right-header {
+                padding: 0 !important;
+            }
+            .theme-btn {
+                width: 50px;
+                height: 50px;
+            }
+            .header-content {
+                grid-template-columns: 1fr;
+                padding: 6rem;
+            }
+            .left-header .h-shape {
+                display: none;
+            }
+            .right-header {
+                grid-row: 1;
+                width: 90%;
+                margin: 0 auto;
+            }
+            .right-header .name {
+                font-size: 2.5rem !important;
+            }
+            .header-content .left-header .image {
+                margin: 0 auto;
+                width: 90%;
+            }
+            .controlls {
+                top: auto;
+                bottom: 0;
+                flex-direction: row;
+                justify-content: center;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100%;
+                background-color: var(--color-grey-5);
+            }
+            .controlls .control {
+                margin: 0.3rem 1rem;
+            }
+        }
+        @media screen and (max-width: 710px) {
+            .section {
+                padding: 7rem 3rem;
+            }
+            .about-stats .progress-bars {
+                grid-template-columns: 1fr;
+            }
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            .main-title h2 {
+                font-size: 3rem;
+            }
+            .main-title h2 span {
+                font-size: 3rem;
+            }
+            .main-title h2 .bg-text {
+                font-size: 4rem;
+            }
+        }
+        /*# sourceMappingURL=styles.css.map */
+    </style>
+</head>
+<body class="main-content">
+    <header class="section sec1 header active" id="home">
+        <div class="header-content">
+            <div class="left-header">
+                <div class="h-shape"></div>
+                <div class="image">
+                    <img src="https://img.freepik.com/premium-photo/backside-business-muslim-woman-working-blank-laptop-display_68339-336.jpg" alt="">
+                </div>
+            </div>
+            <div class="right-header">
+                <h1 class="name">
+                    Hi, I'm <span class="name">Hudaibia Feroz</span>
+                </h1>
+                <p>
+                    I’m actively looking for a job opportunity where I can contribute, learn, and develop as a developer.
+                </p>
+                <div class="btn-con">
+                    <a href="HUDAIBIA RESUME (3).pdf" class="main-btn">
+                        <span class="btn-text">Download Resume</span>
+                        <span class="btn-icon"><i class="fas fa-download"></i></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="section sec2 about" id="about">
+            <div class="main-title">
+                <h2>About me<span class="bg-text">my stats</span></h2>
+            </div>
+            <div class="about-container">
+                <div class="left-about">
+                    <h4>About me</h4>
+                    <p>
+                        I’m a Computer Science undergraduate passionate about web and mobile development. Currently, I’m actively building projects using the MERN stack and learning the fundamentals of SAP development. I enjoy working in collaborative teams and embracing new challenges that push me to improve my skills. Outside of coding, I love reading, which helps me expand my knowledge and gain new perspectives to apply in my work and communication.
+                    </p>
+                    <div class="btn-con">
+                        <a href="HUDAIBIA RESUME (3).pdf" class="main-btn">
+                            <span class="btn-text">Download CV</span>
+                            <span class="btn-icon"><i class="fas fa-download"></i></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="right-about">
+                    <div class="about-item">
+                        <div class="abt-text">
+                            <p class="large-text">2022-2025</p>
+                            <p class="small-text">Bachelor's in Computer Science</p>
+                            <p class="small-text">Jinnah University For Women</p>
+                        </div>
+                    </div>
+                    <div class="about-item">
+                        <div class="abt-text">
+                            <p class="large-text">2020-2021</p>
+                            <p class="small-text">Intermediate</p>
+                            <p class="small-text">Meritorious Science College</p>
+                        </div>
+                    </div>
+                    <div class="about-item">
+                        <div class="abt-text">
+                            <p class="large-text">2006-2019</p>
+                            <p class="small-text">The City School</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-stats">
+                <h4 class="stat-title">My skills</h4>
+                <div class="skills-container">
+                    <div class="skill-card">
+                        <div class="icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h5>Front-End Development</h5>
+                        <p>I specialize in building responsive and interactive user interfaces using modern front-end frameworks and libraries.</p>
+                        <div class="skill-badges">
+                            <span class="badge">React</span>
+                            <span class="badge">JavaScript</span>
+                            <span class="badge">HTML5</span>
+                            <span class="badge">CSS3</span>
+                            <span class="badge">Bootstrap</span>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h5>Back-End Development</h5>
+                        <p>I have experience with building server-side applications and connecting them to databases.</p>
+                        <div class="skill-badges">
+                            <span class="badge">Node.js</span>
+                            <span class="badge">Express</span>
+                            <span class="badge">Firebase</span>
+                            <span class="badge">MySQL</span>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h5>Tools & Workflow</h5>
+                        <p>I use essential development tools to maintain an efficient and collaborative workflow.</p>
+                        <div class="skill-badges">
+                            <span class="badge">Git</span>
+                            <span class="badge">GitHub</span>
+                            <span class="badge">npm</span>
+                            <span class="badge">VS Code</span>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h5>UI/UX Design</h5>
+                        <p>I use tools like Vexity, Figma, and Canva to design interactive wireframes and prototypes for better user experiences.</p>
+                        <div class="skill-badges">
+                            <span class="badge">Vexity</span>
+                            <span class="badge">Figma</span>
+                            <span class="badge">Canva</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h4 class="stat-title">My Experiences</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="tl-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <p class="tl-duration">JUL 25- AUG 25</p>
+                    <h5>K-Electric</h5>
+                    <p>* Completed internship in SAP, gaining hands-on experience in application development <br>* Designed and built applications using SAP Build Apps to support business processes.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="tl-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <p class="tl-duration">MARCH 25 - MAY 25</p>
+                    <h5>10Pearls</h5>
+                    <p>* Completed an online internship in MERN stack development, gaining hands-on experience in building a full-stack notes management application.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="tl-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <p class="tl-duration">JAN 25- FEB 25</p>
+                    <h5>ISPR Winter Internship</h5>
+                    <p>* Engaged in knowledge-sharing sessions, enhancing critical thinking, adaptability, and analytical skills.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="tl-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <p class="tl-duration">AUG 24- SEPT 24</p>
+                    <h5>GrowIntern</h5>
+                    <p>* Completed an online internship with GrowIntern in web development, gaining hands-on experience in HTML, CSS, and JavaScript</p>
+                </div>
+            </div>
+        </section>
+        <section class="section sec3 portfolio" id="portfolio">
+    <style>
+        /* CSS to be placed inside the <style> tag */
+
+        /* Project Section Styles */
+        .portfolios {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            padding-top: 30%; /* Makes the container square */
+  padding-bottom: 30%; /* Makes the container square */
+            border-radius: 15px;
+            background-color: var(--color-grey-5); /* Card background for dark mode */
+            transition: all 0.4s ease-in-out;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Ensures content stays within rounded corners */
+            text-align: center; /* Center align content */
+            padding: 1.5rem; /* Add padding to the whole item */
+            justify-content: space-between; /* Distribute space vertically */
+        }
+        .light-mode .portfolio-item {
+            background-color: var(--color-grey0); /* Card background for light mode */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-secondary); /* Highlight on hover */
+        }
+
+        /* Remove image specific styles */
+        .portfolio-item .image {
+            display: none; /* Hide the image container */
+        }
+
+        .portfolio-item .content {
+            flex-grow: 1; /* Allows content to take available space */
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Center content vertically */
+            align-items: center; /* Center content horizontally */
+            text-align: center;
+            position: center;
+             top: 0;
+  
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+        }
+
+        .portfolio-item h5 {
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+        .light-mode .portfolio-item h5 {
+            color: var(--color-secondary); /* Retain green color in light mode */
+        }
+
+        .portfolio-item p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--color-grey-2);
+            flex-grow: 1; /* Allow description to take space */
+            margin-bottom: 1rem; /* Add some space below the description if present */
+        }
+        .light-mode .portfolio-item p {
+            color: var(--color-grey-3);
+        }
+
+        .portfolio-item .skill-badges {
+            margin-top: 1rem;
+            margin-bottom: 1.5rem; /* Increased space below badges */
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Center badges horizontally */
+            gap: 0.5rem; /* Space between badges */
+        }
+
+        .portfolio-item .btn-con {
+            margin-top: auto; /* Pushes the button to the bottom */
+            display: flex;
+            justify-content: center; /* Center the button */
+        }
+
+      .github-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.5rem; /* Adjusted padding for a more compact button */
+    border-radius: 5px; 
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+    box-shadow: var(--box-shadow-1);
+    border: none;
+    font-size: 0.9rem; /* Slightly smaller default font size */
+    gap: 0.5rem; /* Space between icon and text for the default button */
+}
+
+.github-btn.square-btn {
+    padding: 0.5rem; /* Reduced padding for a smaller, squarer look */
+    width: 100px; /* Fixed width for consistent square appearance */
+    height: 80px; /* Fixed height for consistent square appearance */
+    border-radius: 8px; /* Slightly more rounded corners for "cute" */
+    display: flex;
+    flex-direction: column; /* Stack icon and text */
+    align-items: center; /* Center items horizontally */
+    justify-content: center; /* Center items vertically */
+    gap: 0.2rem; /* Reduced space between icon and text */
+    font-size: 0.75rem; /* Smaller font size for text */
+}
+
+.github-btn:hover {
+    background-color: #1a8b4e; /* Slightly darker green on hover */
+    transform: translateY(-3px);
+    color: var(--color-white);
+}
+
+.github-btn i {
+    margin-right: 0; /* No margin on icon for square button */
+    font-size: 1.5rem; /* Larger icon for visual prominence */
+    color: var(--color-white);
+}
+
+/* Responsive adjustments for smaller screens */
+@media screen and (max-width: 600px) {
+    .portfolio-item {
+        padding: 0.5rem; /* Further adjust padding for smaller screens */
+    }
+    .github-btn.square-btn {
+        padding: 0.4rem; /* Even smaller padding for very small screens */
+        width: 80px; /* Adjust fixed width */
+        height: 70px; /* Adjust fixed height */
+        font-size: 0.6rem; /* Smaller font size */
+    }
+    .github-btn.square-btn i {
+        font-size: 1.2rem; /* Smaller icon size */
+    }
+}
+
+        /* Responsive adjustments for smaller screens */
+        @media screen and (max-width: 1070px) {
+            .portfolios {
+                grid-template-columns: repeat(2, 1fr); /* Two columns on medium screens */
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            .portfolios {
+                grid-template-columns: 1fr; /* Single column on small screens */
+                padding-bottom: 6rem;
+            }
+            .portfolio-item {
+                padding: 1rem; /* Adjust padding for smaller screens */
+            }
+            .github-btn.square-btn {
+                padding: 0.8rem; /* Adjust button padding for smaller screens */
+                font-size: 3px;
+                min-width: 5px;
+            }
+            .github-btn.square-btn i {
+                font-size: 10px;
+            }
+        }
+    </style>
+    <div class="main-title">
+        <h2>My <span>Projects</span><span class="bg-text">My Work</span></h2>
+    </div>
+    <p class="port-text">
+        Here are some of my projects that I've worked on.
+    </p>
+    <div class="portfolios">
+        <div class="portfolio-item">
+            <div class="content">
+                <h5>Edvoke</h5>
+                <div class="skill-badges">
+                    <span class="badge">React</span>
+                    <span class="badge">Node.js</span>
+                    <span class="badge">Express.js</span>
+                    <span class="badge">Firebase</span>
+                </div>
+                <div class="btn-con">
+                    <a href="https://github.com/laibairfan1/Edvoke" target="_blank" rel="noopener noreferrer" class="github-btn square-btn">
+                        <i class="fab fa-github"></i> View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="content">
+                <h5>My Notes Tales</h5>
+                <div class="skill-badges">
+                    <span class="badge">React</span>
+                    <span class="badge">Node.js</span>
+                    <span class="badge">Express.js</span>
+                    <span class="badge">MySQL</span>
+                    <span class="badge">SonarQube</span>
+                    <span class="badge">Jest</span>
+                    <span class="badge">Mocha/Chai</span>
+                </div>
+                <div class="btn-con">
+                    <a href="https://github.com/hudaibiaferoz/hudaibia-feroz-mern-10pshine.git" target="_blank" rel="noopener noreferrer" class="github-btn square-btn">
+                        <i class="fab fa-github"></i> View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="content">
+                <h5>Quiz Management System</h5>
+                <div class="skill-badges">
+                    <span class="badge">Python</span>
+                    <span class="badge">Abstraction</span>
+                    <span class="badge">Polymorphism</span>
+                    <span class="badge">Inheritance</span>
+                    <span class="badge">Encapsulation</span>
+                </div>
+                <div class="btn-con">
+                    <a href="https://github.com/hudaibiaferoz/QuizManagementSystem" target="_blank" rel="noopener noreferrer" class="github-btn square-btn">
+                        <i class="fab fa-github"></i> View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="content">
+                <h5>Sudoku Solver</h5>
+                <div class="skill-badges">
+                    <span class="badge">Python</span>
+                    <span class="badge">Programming Fundamentals</span>
+                    <span class="badge">Backtracking</span>
+                    <span class="badge">Conditional Statements</span>
+                </div>
+                <div class="btn-con">
+                    <a href="https://github.com/hudaibiaferoz/suduko-solver" target="_blank" rel="noopener noreferrer" class="github-btn square-btn">
+                        <i class="fab fa-github"></i> View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="content">
+                <h5>Cubic Solver</h5>
+                <div class="skill-badges">
+                    <span class="badge">Python</span>
+                    <span class="badge">DSA</span>
+                    <span class="badge">Arrays</span>
+                    <span class="badge">Linked List</span>
+                </div>
+                <div class="btn-con">
+                    <a href="https://github.com/hudaibiaferoz/cubic-solvers" target="_blank" rel="noopener noreferrer" class="github-btn square-btn">
+                        <i class="fab fa-github"></i> View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        
+        <section class="section sec5 contact" id="contact">
+            <div class="contact-container">
+                <div class="main-title">
+                    <h2>Get in <span>Touch</span><span class="bg-text">Contact</span></h2>
+                </div>
+                <div class="contact-content-con">
+                    <div class="left-contact">
+                        <div class="contact-text">
+                            <p>
+    I’m currently open to job opportunities, internships, or collaborative projects. Actively seeking roles where I can grow as a developer and contribute to impactful work.
+</p>
+
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <div class="icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                Location: Karachi, Pakistan
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                Email:hudaibiasarwari@gmail.com
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="icon">
+                                    <i class="fas fa-globe-asia"></i>
+                                </div>
+                                <p> Languages: English, Urdu </p>
+                            </div>
+                        </div>
+                        <div class="contact-icons">
+                            <div class="contact-icon">
+                                
+                                <a href="https://github.com/hudaibiaferoz" target="_blank">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="https://www.linkedin.com/in/hudaibia-feroz-b358a628a/" target="_blank">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="submit-btn">
+                            <a href="HUDAIBIA RESUME (3).pdf" class="main-btn">
+                                <span class="btn-text">Download Resume</span>
+                                <span class="btn-icon"><i class="fas fa-download"></i></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="controlls">
+        <div class="control control-1 active-btn" data-id="home">
+            <i class="fas fa-home"></i>
+        </div>
+        <div class="control control-2 " data-id="about">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="control control-3 " data-id="portfolio">
+            <i class="fas fa-briefcase"></i>
+        </div>
+        
+        <div class="control control-5 " data-id="contact">
+            <i class="fas fa-envelope-open"></i>
+        </div>
+    </div>
+    <div class="theme-btn">
+        <i class="fas fa-adjust"></i>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // The JavaScript to handle the theme and section switching
+        const sections = document.querySelectorAll('.section');
+        const sectBtns = document.querySelectorAll('.controlls .control');
+        const allSections = document.querySelector('.main-content');
+        const themeBtn = document.querySelector('.theme-btn');
+
+        function PageTransitions() {
+            // Button click active class
+            for (let i = 0; i < sectBtns.length; i++) {
+                sectBtns[i].addEventListener('click', function() {
+                    let currentBtn = document.querySelectorAll('.active-btn');
+                    currentBtn[0].className = currentBtn[0].className.replace(' active-btn', '');
+                    this.className += ' active-btn';
+                });
+            }
+
+            // Sections Active Class
+            allSections.addEventListener('click', (e) => {
+                const id = e.target.dataset.id;
+                if (id) {
+                    // remove selected from the other btns
+                    sectBtns.forEach((btn) => {
+                        btn.classList.remove('active-btn');
+                    });
+                    e.target.classList.add('active-btn');
+
+                    // hide other sections
+                    sections.forEach((section) => {
+                        section.classList.remove('active');
+                    });
+
+                    const element = document.getElementById(id);
+                    element.classList.add('active');
+                }
+            });
+
+            // Toggle theme
+            themeBtn.addEventListener('click', () => {
+                document.body.classList.toggle('light-mode');
+            });
+        }
+
+        PageTransitions();
+    </script>
+</body>
+</html>
